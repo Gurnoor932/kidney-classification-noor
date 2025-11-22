@@ -1,0 +1,22 @@
+tensorflow==2.18.0
+pandas
+dvc
+mlflow==2.6.0
+notebook
+numpy
+matplotlib
+seaborn
+python-box==6.0.2
+pyYAML
+tqdm
+ensure==1.0.2
+joblib
+types-pyYAML
+scipy
+Flask
+Flask-Cors
+gdown
+opencv-python-headless==4.8.1.78
+reportlab
+-e .
+

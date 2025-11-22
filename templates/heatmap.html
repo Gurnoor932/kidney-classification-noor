@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOOR AI — Heatmap Analysis</title>
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <style>
+    :root {
+      --bg: #0a0f24;
+      --fg: #e0e6ff;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.1);
+      --accent1: #00b4d8;
+      --accent2: #5be9b9;
+    }
+
+    body {
+      background: radial-gradient(circle at top, var(--bg) 0%, #000 100%);
+      color: var(--fg);
+      font-family: 'Poppins', sans-serif;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* 🔥 NEW — Logout Button */
+    .logout-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: linear-gradient(90deg, #ff5f5f, #ff8585);
+      padding: 12px 20px;
+      border-radius: 12px;
+      color: #000;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 12px rgba(255, 100, 100, 0.4);
+      z-index: 999;
+    }
+
+    h2 {
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent2), var(--accent1));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .main-card {
+      width: 95%;
+      margin: auto;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .dashboard {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .glass-panel {
+      flex: 1;
+      min-width: 330px;
+      padding: 15px;
+      border-radius: 14px;
+      text-align: center;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+    }
+
+    img.display-img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: black;
+    }
+
+    .summary-box {
+      padding: 18px;
+      border-radius: 16px;
+      text-align: center;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      width: 80%;
+      margin: auto;
+    }
+
+    .confidence-container {
+      width: 90%;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      height: 20px;
+      overflow: hidden;
+    }
+
+    .confidence-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #5be9b9, #00b4d8);
+      width: 0%;
+      transition: width 1.4s ease-in-out;
+    }
+
+    .download-btn {
+      display: block;
+      width: 260px;
+      margin: 20px auto;
+      background: linear-gradient(90deg, #5be9b9, #00b4d8);
+      padding: 12px;
+      border-radius: 10px;
+      color: #000;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .report-btn {
+      display: block;
+      width: 260px;
+      margin: 12px auto;
+      background: linear-gradient(90deg, #00b4d8, #5be9b9);
+      padding: 12px;
+      border-radius: 10px;
+      color: #000;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .back-btn {
+      display: block;
+      width: 200px;
+      margin: 30px auto;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      padding: 12px;
+      border-radius: 10px;
+      color: #000;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .no-suspicious {
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      background: rgba(0, 210, 138, 0.1);
+      border: 1px solid rgba(0, 210, 138, 0.3);
+      color: #00ffbf;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🔥 LOGOUT BUTTON (Always Visible) -->
+<a href="/logout" class="logout-btn">Logout</a>
+
+<h2>🧠 NOOR AI — Heatmap Analysis</h2>
+
+<div class="main-card">
+
+  {% if data.prediction == "Normal" %}
+
+    <div class="glass-panel" style="margin:auto; width:65%;">
+      <div class="no-suspicious">✔ No suspicious regions detected</div>
+
+      <h5>🖼 Original Image</h5>
+      <img class="display-img" src="/{{ data.original_image_path }}">
+
+      <div class="summary-box">
+        <h4>📊 Summary</h4>
+        <p><b>Prediction:</b> {{ data.prediction }}</p>
+        <p><b>Confidence:</b> {{ data.confidence }}</p>
+
+        <div class="confidence-container">
+          <div class="confidence-bar" id="confBar"></div>
+        </div>
+      </div>
+
+      <a href="/download_report" class="report-btn">
+        📄 Download Full Medical Report (PDF)
+      </a>
+
+    </div>
+
+  {% else %}
+
+    <div class="dashboard">
+
+      <div class="glass-panel">
+        <h5>🖼 Original Image</h5>
+        <img class="display-img" src="/{{ data.original_image_path }}">
+      </div>
+
+      <div class="glass-panel">
+        <h5>🔥 Grad-CAM Heatmap</h5>
+        <img class="display-img" src="/{{ data.gradcam_path }}">
+      </div>
+
+    </div>
+
+    <a href="/{{ data.gradcam_path }}" download class="download-btn">
+      ⬇️ Download Heatmap Image
+    </a>
+
+    <a href="/download_report" class="report-btn">
+      📄 Download Full Medical Report (PDF)
+    </a>
+
+    <div class="summary-box">
+      <h4>📊 Summary</h4>
+      <p><b>Prediction:</b> {{ data.prediction }}</p>
+      <p><b>Confidence:</b> {{ data.confidence }}</p>
+
+      <div class="confidence-container">
+        <div class="confidence-bar" id="confBar"></div>
+      </div>
+    </div>
+
+  {% endif %}
+
+</div>
+
+<a href="/" class="back-btn">← Back to Prediction</a>
+
+<script>
+  const bar = document.getElementById("confBar");
+  if (bar) {
+      let conf = "{{ data.confidence }}".replace('%','');
+      conf = parseFloat(conf);
+      bar.style.width = conf + "%";
+  }
+</script>
+
+</body>
+</html>
