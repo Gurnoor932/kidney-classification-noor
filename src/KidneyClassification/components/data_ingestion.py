@@ -11,9 +11,9 @@ class DataIngestion:
         self.config = config
 
     def download_file(self) -> str:
-        '''
-        fetch data from url
-        '''
+        
+        # fetch data from url
+        
         try:
             dataset_url = self.config.source_URL
             zip_download_dir = self.config.local_data_file
@@ -31,11 +31,7 @@ class DataIngestion:
         
 
     def extract_zip_file(self):
-        """
-        zip file path:str
-        extracts the zip file  into the directory
-        Function returns None
-        """
+     
         unzip_path = self.config.unzip_dir
         os.makedirs(unzip_path, exist_ok=True)
         with zipfile.ZipFile(self.config.local_data_file, 'r') as zip_ref:

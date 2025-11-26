@@ -34,5 +34,9 @@
   "gurnoor": {
     "password": "scrypt:32768:8:1$Mo02fBeiv3dTn76f$33f49927a3c7d446ef2eb98d8ff19da64162a073d073277da36c4f9face607b040a9249bab359ab28e4a32fa653d2871371c9f53e59182ab9afdf3fbc7623ad3",
     "display_name": "gurnoor"
+  },
+  "Nooor": {
+    "password": "scrypt:32768:8:1$RWRTrRwdb4p6Ggb9$345099739220609bcf64e93ddf13758985bf99ee24563b0964b3e17c94dced973c7658b5dfe65464d29be4b78ae7ac551655916d52b7446ddaa37dff0d14407c",
+    "display_name": "Gurnoor Singh"
   }
 }

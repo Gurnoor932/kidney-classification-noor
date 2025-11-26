@@ -1,7 +1,3 @@
-# ---------------------------------------------------
-# app.py — NOOR AI (Final Clean Version)
-# ---------------------------------------------------
-
 from flask import (
     Flask, request, jsonify, render_template, send_from_directory,
     redirect, url_for, session, flash
@@ -23,20 +19,15 @@ from reportlab.lib.utils import ImageReader
 from KidneyClassification.utils.common import decodeImage
 from KidneyClassification.pipeline.prediction import PredictionPipeline
 
-
-# ---------------------------------------------------
 # Flask Setup
-# ---------------------------------------------------
+
 app = Flask(__name__)
 CORS(app)
 
 app.secret_key = os.environ.get("SECRET_KEY", "change-me")
 USERS_FILE = "users.json"
 
-
-# ---------------------------------------------------
 # User storage
-# ---------------------------------------------------
 def ensure_default_users():
     if not os.path.exists(USERS_FILE):
         users = {
@@ -61,10 +52,8 @@ def save_users(users: dict):
 
 ensure_default_users()
 
-
-# ---------------------------------------------------
 # Auth decorator
-# ---------------------------------------------------
+
 def login_required(f):
     @wraps(f)
     def decorated(*args, **kwargs):
@@ -74,10 +63,7 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated
 
-
-# ---------------------------------------------------
 # Prediction Pipeline Wrapper
-# ---------------------------------------------------
 latest_result = {}
 
 
@@ -89,10 +75,7 @@ class ClientApp:
 
 clApp = ClientApp()
 
-
-# ---------------------------------------------------
 # Routes
-# ---------------------------------------------------
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -148,10 +131,7 @@ def logout():
 def home():
     return render_template("index.html")
 
-
-# ---------------------------------------------------
 # Predict Route
-# ---------------------------------------------------
 @app.route("/predict", methods=["POST"])
 @login_required
 def predictRoute():
@@ -175,10 +155,7 @@ def predictRoute():
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)})
 
-
-# ---------------------------------------------------
 # Heatmap Page
-# ---------------------------------------------------
 @app.route("/heatmap")
 @login_required
 def heatmap_page():
@@ -192,20 +169,14 @@ def heatmap_page():
 def serve_static(filename):
     return send_from_directory("static", filename)
 
-
-# ---------------------------------------------------
 # PDF Report Generator
-# ---------------------------------------------------
 def _ensure_reports():
     Path("static/reports").mkdir(parents=True, exist_ok=True)
     return Path("static/reports")
 
 
 def generate_report_pdf(display_name, result):
-    """
-    Always save as:
-        Kidney_Report_<timestamp>.pdf
-    """
+  
     reports_dir = _ensure_reports()
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
@@ -282,9 +253,7 @@ def download_report():
     )
 
 
-# ---------------------------------------------------
 # Run App
-# ---------------------------------------------------
 if __name__ == "__main__":
     print("\nRunning NOOR AI on http://127.0.0.1:8080\n")
     app.run(host="0.0.0.0", port=8080)
